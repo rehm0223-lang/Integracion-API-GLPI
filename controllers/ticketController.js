@@ -1,4 +1,4 @@
-const { createTicket } = require("../services/glpiService");
+const { createTicket, getTickets } = require("../services/glpiService");
 
 async function newTicket(req, res) {
   try {
@@ -22,4 +22,20 @@ async function newTicket(req, res) {
   }
 }
 
-module.exports = { newTicket };
+async function listTickets(req, res) {
+  try {
+    const tickets = await getTickets();
+    res.json({
+      message: "Lista de tickets obtenida con éxito",
+      tickets,
+    });
+  } catch (error) {
+    console.error(
+      "Error al listar tickets:",
+      error.response?.data || error.message
+    );
+    res.status(500).json({ error: "No se pudieron obtener los tickets" });
+  }
+}
+
+module.exports = { newTicket, listTickets };

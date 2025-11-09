@@ -30,7 +30,6 @@ async function createTicket({ title, description, priority }) {
         priority: priority || 2,
       },
     },
-
     {
       headers: {
         "App-Token": APP_TOKEN,
@@ -41,4 +40,17 @@ async function createTicket({ title, description, priority }) {
   );
   return response.data;
 }
-module.exports = { createTicket };
+
+async function getTickets() {
+  const sessionToken = await getSessionToken();
+  const response = await axios.get(`${GLPI_URL}/Ticket?range=0-50`, {
+    headers: {
+      "App-Token": APP_TOKEN,
+      "Session-Token": sessionToken,
+      "Content-Type": "application/json",
+    },
+  });
+  return response.data;
+}
+
+module.exports = { createTicket, getTickets };
